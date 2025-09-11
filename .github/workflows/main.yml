@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write   # 🔹 allow pushing to gh-pages
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -18,16 +21,13 @@ jobs:
         with:
           node-version: '20'
 
-      # Go to Angular project folder
       - name: Install dependencies
-        run: |
-          cd product-catalog-web
-          npm install
+        working-directory: ./product-catalog-web
+        run: npm install
 
-      - name: Build Angular
-        run: |
-          cd product-catalog-web
-          npm run build -- --configuration production
+      - name: Build Angular (production)
+        working-directory: ./product-catalog-web
+        run: npm run build -- --configuration production
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3

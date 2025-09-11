@@ -7,30 +7,30 @@ on:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest   # 👉 Ubuntu is faster & recommended
+    runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # 2. Setup Node.js (Angular 20 requires Node 18+)
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '20'
 
-      # 3. Install dependencies
+      # Go to Angular project folder
       - name: Install dependencies
-        run: npm install
+        run: |
+          cd product-catalog-web
+          npm install
 
-      # 4. Build Angular app (production mode)
       - name: Build Angular
-        run: npm run build -- --configuration production
+        run: |
+          cd product-catalog-web
+          npm run build -- --configuration production
 
-      # 5. Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist/product-catalog-web   # 👉 your Angular app's build folder
+          publish_dir: ./product-catalog-web/dist/product-catalog-web
